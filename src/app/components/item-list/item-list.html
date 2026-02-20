@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>Items List</h2>
+  
+  <button (click)="selectItem({name: '', description: ''})" class="btn-add">Add New Item</button>
+
+  @if (selectedItem) {
+    <app-item-form 
+      [item]="selectedItem" 
+      (saved)="onItemSaved()" 
+      (cancelled)="cancelEdit()">
+    </app-item-form>
+  }
+
+  <div class="items-grid">
+    @for (item of items; track item.id) {
+      <div class="item-card">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <div class="actions">
+          <button (click)="selectItem(item)" class="btn-edit">Edit</button>
+          <button (click)="deleteItem(item.id)" class="btn-delete">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p class="no-items">No items found. Add one to get started!</p>
+    }
+  </div>
+</div>
